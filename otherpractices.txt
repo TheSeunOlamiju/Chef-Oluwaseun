@@ -1,0 +1,206 @@
+
+  const [count, setCount] = React.useState(0);
+
+
+  const handleDecrease = function () {
+    setCount((wo) => wo - 1);
+  };
+  const handleIcrease = function () {
+    setCount((wo) => wo + 1);
+  };
+
+const [isGoingOut, newOne] = React.useState(true);
+const handleChange = function(){
+    newOne(prevState => !prevState)
+}
+
+<div className="counter flex justify-center-safe gap-4">
+        <button
+          onClick={handleDecrease}
+          className="rounded-full bg-red-500 p-5 text-8xl text-white"
+        >
+          -
+        </button>
+        <h1 className="bg-amber rounded-full p-5 text-8xl text-white">
+          {count}
+        </h1>
+        <button
+          onClick={handleIcrease}
+          className="rounded-full bg-green-700 p-5 text-8xl text-white"
+        >
+          +
+        </button>
+      </div>
+
+      <br />
+      <h1 onClick={handleChange}
+        className="bg-green-500 mx-auto w-fit rounded-full p-10 text-center text-5xl text-white"
+      >
+        {isGoingOut? `Yes`: `No`}
+      </h1>
+
+      {/* John Doe Card bla bla */}
+      <main className="">
+        <article className="card">
+          <img
+            src={avatar}
+            className="avatar"
+            alt="User profile picture of John Doe"
+          />
+          <div className="info">
+            <button
+              onClick={toggleFavorite}
+              aria-pressed={contact.isFavorite}
+              aria-label={
+                contact.isFavorite
+                  ? "Remove from favorites"
+                  : "Add to favorites"
+              }
+              className="favorite-button"
+            >
+              <img
+                src={starIcon}
+                alt={
+                  contact.isFavorite ? "filled star icon" : "empty star icon"
+                }
+                className="favorite"
+              />
+            </button>
+            <h2 className="name">
+              {contact.firstName} {contact.lastName}
+            </h2>
+            <p className="contact">{contact.phone}</p>
+            <p className="contact">{contact.email}</p>
+          </div>
+        </article>
+      </main>
+
+
+
+      some truckload of practice clean up here:
+
+      import React from "react";
+import "../practice.css";
+import avatar from "../assets/user.png";
+import starFilled from "../assets/star-filled.png";
+import starEmpty from "../assets/star-empty.png";
+
+export default function App() {
+  const [contact, setContact] = React.useState({
+    firstName: "John",
+    lastName: "Doe",
+    phone: "+1 (212) 555-1212",
+    email: "itsmyrealname@example.com",
+    isFavorite: false,
+  });
+
+  function toggleFavorite() {
+    setContact(function (prevContact) {
+      return {
+        ...prevContact,
+        isFavorite: !prevContact.isFavorite,
+      };
+    });
+  }
+
+  const starIcon = contact.isFavorite ? starFilled : starEmpty;
+
+  const [favItems, setMyFavItems] = React.useState([]);
+
+  const signUp = function (formData) {
+    const data = Object.fromEntries(formData);
+    const mealData = formData.getAll("meal");
+
+    // const email = formData.get("email");
+    // const password = formData.get("password");
+    // const employmentStatus = formData.get("employmentStatus");
+    // const meal = formData.getAll("meal")
+    // const favColor = formData.get("favColor");
+    // console.log(password);
+    // console.log(employmentStatus);
+    console.log(data);
+    console.log(mealData);
+  };
+
+  return (
+    <>
+      <form className="m-10 flex flex-col gap-5" action={signUp}>
+        <input
+          type="text"
+          aria-label="Add emails"
+          defaultValue="samuelolamiju1@gmail.com"
+          name="email"
+          className="border-amber max-w-[400px] min-w-[150px] rounded-sm border px-4 py-2 font-extralight italic placeholder:text-sm"
+        />
+        <input
+          type="password"
+          aria-label="Type in your password"
+          defaultValue="I am Oluwaseun Samuel."
+          name="password"
+          className="border-amber max-w-[400px] min-w-[150px] rounded-sm border px-4 py-2 placeholder:text-sm placeholder:italic"
+        />
+        <fieldset className="flex flex-col border-1 border-amber-500 p-2">
+          <legend>Employment Status</legend>
+          <label>
+            <input type="radio" name="employmentStatus" value="Self-Employed" />
+            Self-Employed
+          </label>
+          <label>
+            <input type="radio" name="employmentStatus" value="Unemployed" />
+            Unemployed
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="employmentStatus"
+              value="Nation-Employed"
+            />
+            Nation-Employed
+          </label>
+        </fieldset>
+        <fieldset className="flex flex-col border-1 border-amber-500 p-2">
+          <legend>Meal</legend>
+          <label>
+            <input type="checkbox" name="meal" value="Breakfast" />
+            Breakfast
+          </label>
+          <label>
+            <input type="checkbox" name="meal" value="Lunch" />
+            Lunch
+          </label>
+          <label>
+            <input type="checkbox" name="meal" value="Dinner" />
+            Dinner
+          </label>
+        </fieldset>
+        <fieldset className="flex flex-col border-1 border-amber-500 p-2">
+          <legend>Favourite colour</legend>
+          <label htmlFor="favColor">What's your favourite color?</label>
+          <select
+            name="favColor"
+            id="favColor"
+            className="border-1 border-amber-500"
+            defaultValue=""
+            required
+          >
+            <option value="" disabled>
+              --Select your favourite colour--
+            </option>
+            <option value="maroon">Maroon</option>
+            <option value="green">Green</option>
+            <option value="cyan">Cyan</option>
+            <option value="purple">Purple</option>
+            <option value="magenta">Magenta</option>
+            <option value="pink">Pink</option>
+            <option value="yellow">Yellow</option>
+            <option value="blue">Blue</option>
+          </select>
+        </fieldset>
+
+        <button className="w-[40%] rounded-sm bg-black p-1 text-gray-200">
+          Submit Form
+        </button>
+      </form>
+    </>
+  );
+}
