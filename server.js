@@ -65,11 +65,13 @@ app.post("/api/recipe/claude", async (req, res) => {
     console.error("Claude API error:", error);
 
     res.status(500).json({
-      error: error.message || "Failed to generate a recipe with Claude.",
+      error: "Failed to generate a recipe with Claude.",
     });
   }
 });
 
-app.listen(3001, () => {
+const PORT = process.env.PORT || 3001;
+
+app.listen(PORT, () => {
   console.log("Server is running at http://localhost:3001");
 });
